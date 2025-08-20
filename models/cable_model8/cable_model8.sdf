@@ -1,0 +1,1071 @@
+<?xml version="1.0"?>
+<sdf version='1.4'>
+  <model name='cable_model8'>
+    <link name='segment_1_sphere'>
+      <!-- <pose>0 0 0.05 1.57 -0 -1.57</pose> -->
+      <pose>0 0 0.156 2.35619 -0 1.57</pose>
+      <inertial>
+        <pose>0 0 0 0 -0 0</pose>
+        <mass>0.00005</mass>
+        <inertia>
+          <ixx>0.0001</ixx>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyy>0.0001</iyy>
+          <iyz>0</iyz>
+          <izz>0.0001</izz>
+        </inertia>
+      </inertial>
+      <collision name='segment_1_sphere_collision'>
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <sphere>
+            <radius>0.003</radius>
+          </sphere>
+        </geometry>
+        <surface>
+          <friction>
+            <ode>
+              <mu>0.001</mu>     
+              <mu2>0.001</mu2>  
+            </ode>
+          </friction>
+        </surface>
+      </collision>
+      <visual name='segment_1_sphere_visual'>
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <sphere>
+            <radius>0.003</radius>
+          </sphere>
+        </geometry>
+        <material>
+          <script>
+            <name>Gazebo/Gray</name>
+            <uri>file://media/materials/scripts/gazebo.material</uri>
+          </script>
+        </material>
+      </visual>
+      <self_collide>1</self_collide>
+    </link>
+    <joint name='segment_1_sphere_to_cylinder' type='ball'>
+      <pose relative_to='segment_1_sphere'>0 0 0 0 -0 0</pose>
+      <parent>segment_1_sphere</parent>
+      <child>segment_1_cylinder</child>
+      <axis>
+        <xyz>1 0 0</xyz>
+        <limit>
+          <lower>-3.14</lower>
+          <upper>3.14</upper>
+          <effort>10</effort>
+          <velocity>3</velocity>
+        </limit>
+        <dynamics>
+          <damping>0.1</damping>
+          <friction>0</friction>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name='segment_1_cylinder'>
+      <pose relative_to='segment_1_sphere_to_cylinder'>0 0 0 0 -0 0</pose>
+      <inertial>
+        <pose>0 0 -0.018 0 -0 0</pose>
+        <mass>0.00005</mass>
+        <inertia>
+          <ixx>0.001</ixx>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyy>0.001</iyy>
+          <iyz>0</iyz>
+          <izz>0.001</izz>
+        </inertia>
+      </inertial>
+      <collision name='segment_1_cylinder_collision'>
+        <pose>0 0 -0.018 0 -0 0</pose>
+        <geometry>
+          <cylinder>
+            <length>0.03</length>
+            <radius>0.003</radius>
+          </cylinder>
+        </geometry>
+        <surface>
+          <friction>
+            <ode>
+              <mu>0.001</mu>     
+              <mu2>0.001</mu2>  
+            </ode>
+          </friction>
+        </surface>
+      </collision>
+      <visual name='segment_1_cylinder_visual'>
+        <pose>0 0 -0.018 0 -0 0</pose>
+        <geometry>
+          <cylinder>
+            <length>0.03</length>
+            <radius>0.003</radius>
+          </cylinder>
+        </geometry>
+      </visual>
+      <self_collide>1</self_collide>
+    </link>
+    <joint name='segment_1_cylinder_to_segment_2_sphere' type='ball'>
+      <pose relative_to='segment_1_cylinder'>0 0 -0.036 0 -0 0</pose>
+      <parent>segment_1_cylinder</parent>
+      <child>segment_2_sphere</child>
+      <axis>
+        <xyz>0 1 0</xyz>
+        <limit>
+          <lower>-3.14</lower>
+          <upper>3.14</upper>
+          <effort>10</effort>
+          <velocity>3</velocity>
+        </limit>
+        <dynamics>
+          <damping>0.1</damping>
+          <friction>0</friction>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name='segment_2_sphere'>
+      <pose relative_to='segment_1_cylinder_to_segment_2_sphere'>0 0 0 0 -0 0</pose>
+      <inertial>
+        <pose>0 0 0 0 -0 0</pose>
+        <mass>0.00005</mass>
+        <inertia>
+          <ixx>0.0001</ixx>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyy>0.0001</iyy>
+          <iyz>0</iyz>
+          <izz>0.0001</izz>
+        </inertia>
+      </inertial>
+      <collision name='segment_2_sphere_collision'>
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <sphere>
+            <radius>0.003</radius>
+          </sphere>
+        </geometry>
+        <surface>
+          <friction>
+            <ode>
+              <mu>0.001</mu>     
+              <mu2>0.001</mu2>  
+            </ode>
+          </friction>
+        </surface>
+      </collision>
+      <visual name='segment_2_sphere_visual'>
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <sphere>
+            <radius>0.003</radius>
+          </sphere>
+        </geometry>
+        <material>
+          <script>
+            <name>Gazebo/Gray</name>
+            <uri>file://media/materials/scripts/gazebo.material</uri>
+          </script>
+        </material>
+      </visual>
+      <self_collide>1</self_collide>
+    </link>
+    <joint name='segment_2_sphere_to_cylinder' type='ball'>
+      <pose relative_to='segment_2_sphere'>0 0 0 0 -0 0</pose>
+      <parent>segment_2_sphere</parent>
+      <child>segment_2_cylinder</child>
+      <axis>
+        <xyz>1 0 0</xyz>
+        <limit>
+          <lower>-3.14</lower>
+          <upper>3.14</upper>
+          <effort>10</effort>
+          <velocity>3</velocity>
+        </limit>
+        <dynamics>
+          <damping>0.1</damping>
+          <friction>0</friction>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name='segment_2_cylinder'>
+      <pose relative_to='segment_2_sphere_to_cylinder'>0 0 0 0 -0 0</pose>
+      <inertial>
+        <pose>0 0 -0.018 0 -0 0</pose>
+        <mass>0.00005</mass>
+        <inertia>
+          <ixx>0.001</ixx>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyy>0.001</iyy>
+          <iyz>0</iyz>
+          <izz>0.001</izz>
+        </inertia>
+      </inertial>
+      <collision name='segment_2_cylinder_collision'>
+        <pose>0 0 -0.018 0 -0 0</pose>
+        <geometry>
+          <cylinder>
+            <length>0.03</length>
+            <radius>0.003</radius>
+          </cylinder>
+        </geometry>
+        <surface>
+          <friction>
+            <ode>
+              <mu>0.001</mu>     
+              <mu2>0.001</mu2>  
+            </ode>
+          </friction>
+        </surface>
+      </collision>
+      <visual name='segment_2_cylinder_visual'>
+        <pose>0 0 -0.018 0 -0 0</pose>
+        <geometry>
+          <cylinder>
+            <length>0.03</length>
+            <radius>0.003</radius>
+          </cylinder>
+        </geometry>
+      </visual>
+      <self_collide>1</self_collide>
+    </link>
+    <joint name='segment_2_cylinder_to_segment_3_sphere' type='ball'>
+      <pose relative_to='segment_2_cylinder'>0 0 -0.036 0 -0 0</pose>
+      <parent>segment_2_cylinder</parent>
+      <child>segment_3_sphere</child>
+      <axis>
+        <xyz>0 1 0</xyz>
+        <limit>
+          <lower>-3.14</lower>
+          <upper>3.14</upper>
+          <effort>10</effort>
+          <velocity>3</velocity>
+        </limit>
+        <dynamics>
+          <damping>0.1</damping>
+          <friction>0</friction>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name='segment_3_sphere'>
+      <pose relative_to='segment_2_cylinder_to_segment_3_sphere'>0 0 0 0 -0 0</pose>
+      <inertial>
+        <pose>0 0 0 0 -0 0</pose>
+        <mass>0.00005</mass>
+        <inertia>
+          <ixx>0.0001</ixx>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyy>0.0001</iyy>
+          <iyz>0</iyz>
+          <izz>0.0001</izz>
+        </inertia>
+      </inertial>
+      <collision name='segment_3_sphere_collision'>
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <sphere>
+            <radius>0.003</radius>
+          </sphere>
+        </geometry>
+        <surface>
+          <friction>
+            <ode>
+              <mu>0.001</mu>     
+              <mu2>0.001</mu2>  
+            </ode>
+          </friction>
+        </surface>
+      </collision>
+      <visual name='segment_3_sphere_visual'>
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <sphere>
+            <radius>0.003</radius>
+          </sphere>
+        </geometry>
+        <material>
+          <script>
+            <name>Gazebo/Gray</name>
+            <uri>file://media/materials/scripts/gazebo.material</uri>
+          </script>
+        </material>
+      </visual>
+      <self_collide>1</self_collide>
+    </link>
+    <joint name='segment_3_sphere_to_cylinder' type='ball'>
+      <pose relative_to='segment_3_sphere'>0 0 0 0 -0 0</pose>
+      <parent>segment_3_sphere</parent>
+      <child>segment_3_cylinder</child>
+      <axis>
+        <xyz>1 0 0</xyz>
+        <limit>
+          <lower>-3.14</lower>
+          <upper>3.14</upper>
+          <effort>10</effort>
+          <velocity>3</velocity>
+        </limit>
+        <dynamics>
+          <damping>0.1</damping>
+          <friction>0</friction>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name='segment_3_cylinder'>
+      <pose relative_to='segment_3_sphere_to_cylinder'>0 0 0 0 -0 0</pose>
+      <inertial>
+        <pose>0 0 -0.018 0 -0 0</pose>
+        <mass>0.00005</mass>
+        <inertia>
+          <ixx>0.001</ixx>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyy>0.001</iyy>
+          <iyz>0</iyz>
+          <izz>0.001</izz>
+        </inertia>
+      </inertial>
+      <collision name='segment_3_cylinder_collision'>
+        <pose>0 0 -0.018 0 -0 0</pose>
+        <geometry>
+          <cylinder>
+            <length>0.03</length>
+            <radius>0.003</radius>
+          </cylinder>
+        </geometry>
+        <surface>
+          <friction>
+            <ode>
+              <mu>0.001</mu>     
+              <mu2>0.001</mu2>  
+            </ode>
+          </friction>
+        </surface>
+      </collision>
+      <visual name='segment_3_cylinder_visual'>
+        <pose>0 0 -0.018 0 -0 0</pose>
+        <geometry>
+          <cylinder>
+            <length>0.03</length>
+            <radius>0.003</radius>
+          </cylinder>
+        </geometry>
+      </visual>
+      <self_collide>1</self_collide>
+    </link>
+    <joint name='segment_3_cylinder_to_segment_4_sphere' type='ball'>
+      <pose relative_to='segment_3_cylinder'>0 0 -0.036 0 -0 0</pose>
+      <parent>segment_3_cylinder</parent>
+      <child>segment_4_sphere</child>
+      <axis>
+        <xyz>0 1 0</xyz>
+        <limit>
+          <lower>-3.14</lower>
+          <upper>3.14</upper>
+          <effort>10</effort>
+          <velocity>3</velocity>
+        </limit>
+        <dynamics>
+          <damping>0.1</damping>
+          <friction>0</friction>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name='segment_4_sphere'>
+      <pose relative_to='segment_3_cylinder_to_segment_4_sphere'>0 0 0 0 -0 0</pose>
+      <inertial>
+        <pose>0 0 0 0 -0 0</pose>
+        <mass>0.00005</mass>
+        <inertia>
+          <ixx>0.0001</ixx>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyy>0.0001</iyy>
+          <iyz>0</iyz>
+          <izz>0.0001</izz>
+        </inertia>
+      </inertial>
+      <collision name='segment_4_sphere_collision'>
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <sphere>
+            <radius>0.003</radius>
+          </sphere>
+        </geometry>
+        <surface>
+          <friction>
+            <ode>
+              <mu>0.001</mu>     
+              <mu2>0.001</mu2>  
+            </ode>
+          </friction>
+        </surface>
+      </collision>
+      <visual name='segment_4_sphere_visual'>
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <sphere>
+            <radius>0.003</radius>
+          </sphere>
+        </geometry>
+        <material>
+          <script>
+            <name>Gazebo/Gray</name>
+            <uri>file://media/materials/scripts/gazebo.material</uri>
+          </script>
+        </material>
+      </visual>
+      <self_collide>1</self_collide>
+    </link>
+    <joint name='segment_4_sphere_to_cylinder' type='ball'>
+      <pose relative_to='segment_4_sphere'>0 0 0 0 -0 0</pose>
+      <parent>segment_4_sphere</parent>
+      <child>segment_4_cylinder</child>
+      <axis>
+        <xyz>1 0 0</xyz>
+        <limit>
+          <lower>-3.14</lower>
+          <upper>3.14</upper>
+          <effort>10</effort>
+          <velocity>3</velocity>
+        </limit>
+        <dynamics>
+          <damping>0.1</damping>
+          <friction>0</friction>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name='segment_4_cylinder'>
+      <pose relative_to='segment_4_sphere_to_cylinder'>0 0 0 0 -0 0</pose>
+      <inertial>
+        <pose>0 0 -0.018 0 -0 0</pose>
+        <mass>0.00005</mass>
+        <inertia>
+          <ixx>0.001</ixx>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyy>0.001</iyy>
+          <iyz>0</iyz>
+          <izz>0.001</izz>
+        </inertia>
+      </inertial>
+      <collision name='segment_4_cylinder_collision'>
+        <pose>0 0 -0.018 0 -0 0</pose>
+        <geometry>
+          <cylinder>
+            <length>0.03</length>
+            <radius>0.003</radius>
+          </cylinder>
+        </geometry>
+        <surface>
+          <friction>
+            <ode>
+              <mu>0.001</mu>     
+              <mu2>0.001</mu2>  
+            </ode>
+          </friction>
+        </surface>
+      </collision>
+      <visual name='segment_4_cylinder_visual'>
+        <pose>0 0 -0.018 0 -0 0</pose>
+        <geometry>
+          <cylinder>
+            <length>0.03</length>
+            <radius>0.003</radius>
+          </cylinder>
+        </geometry>
+      </visual>
+      <self_collide>1</self_collide>
+    </link>
+    <joint name='segment_4_cylinder_to_segment_5_sphere' type='ball'>
+      <pose relative_to='segment_4_cylinder'>0 0 -0.036 0 -0 0</pose>
+      <parent>segment_4_cylinder</parent>
+      <child>segment_5_sphere</child>
+      <axis>
+        <xyz>0 1 0</xyz>
+        <limit>
+          <lower>-3.14</lower>
+          <upper>3.14</upper>
+          <effort>10</effort>
+          <velocity>3</velocity>
+        </limit>
+        <dynamics>
+          <damping>0.1</damping>
+          <friction>0</friction>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name='segment_5_sphere'>
+      <pose relative_to='segment_4_cylinder_to_segment_5_sphere'>0 0 0 0 -0 0</pose>
+      <inertial>
+        <pose>0 0 0 0 -0 0</pose>
+        <mass>0.00005</mass>
+        <inertia>
+          <ixx>0.0001</ixx>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyy>0.0001</iyy>
+          <iyz>0</iyz>
+          <izz>0.0001</izz>
+        </inertia>
+      </inertial>
+      <collision name='segment_5_sphere_collision'>
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <sphere>
+            <radius>0.003</radius>
+          </sphere>
+        </geometry>
+        <surface>
+          <friction>
+            <ode>
+              <mu>0.001</mu>     
+              <mu2>0.001</mu2>  
+            </ode>
+          </friction>
+        </surface>
+      </collision>
+      <visual name='segment_5_sphere_visual'>
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <sphere>
+            <radius>0.003</radius>
+          </sphere>
+        </geometry>
+        <material>
+          <script>
+            <name>Gazebo/Gray</name>
+            <uri>file://media/materials/scripts/gazebo.material</uri>
+          </script>
+        </material>
+      </visual>
+      <self_collide>1</self_collide>
+    </link>
+    <joint name='segment_5_sphere_to_cylinder' type='ball'>
+      <pose relative_to='segment_5_sphere'>0 0 0 0 -0 0</pose>
+      <parent>segment_5_sphere</parent>
+      <child>segment_5_cylinder</child>
+      <axis>
+        <xyz>1 0 0</xyz>
+        <limit>
+          <lower>-3.14</lower>
+          <upper>3.14</upper>
+          <effort>10</effort>
+          <velocity>3</velocity>
+        </limit>
+        <dynamics>
+          <damping>0.1</damping>
+          <friction>0</friction>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name='segment_5_cylinder'>
+      <pose relative_to='segment_5_sphere_to_cylinder'>0 0 0 0 -0 0</pose>
+      <inertial>
+        <pose>0 0 -0.018 0 -0 0</pose>
+        <mass>0.00005</mass>
+        <inertia>
+          <ixx>0.001</ixx>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyy>0.001</iyy>
+          <iyz>0</iyz>
+          <izz>0.001</izz>
+        </inertia>
+      </inertial>
+      <collision name='segment_5_cylinder_collision'>
+        <pose>0 0 -0.018 0 -0 0</pose>
+        <geometry>
+          <cylinder>
+            <length>0.03</length>
+            <radius>0.003</radius>
+          </cylinder>
+        </geometry>
+        <surface>
+          <friction>
+            <ode>
+              <mu>0.001</mu>     
+              <mu2>0.001</mu2>  
+            </ode>
+          </friction>
+        </surface>
+        </surface>
+      </collision>
+      <visual name='segment_5_cylinder_visual'>
+        <pose>0 0 -0.018 0 -0 0</pose>
+        <geometry>
+          <cylinder>
+            <length>0.03</length>
+            <radius>0.003</radius>
+          </cylinder>
+        </geometry>
+      </visual>
+      <self_collide>1</self_collide>
+    </link>
+    <joint name='segment_5_cylinder_to_segment_6_sphere' type='ball'>
+      <pose relative_to='segment_5_cylinder'>0 0 -0.036 0 -0 0</pose>
+      <parent>segment_5_cylinder</parent>
+      <child>segment_6_sphere</child>
+      <axis>
+        <xyz>0 1 0</xyz>
+        <limit>
+          <lower>-3.14</lower>
+          <upper>3.14</upper>
+          <effort>10</effort>
+          <velocity>3</velocity>
+        </limit>
+        <dynamics>
+          <damping>0.1</damping>
+          <friction>0</friction>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name='segment_6_sphere'>
+      <pose relative_to='segment_5_cylinder_to_segment_6_sphere'>0 0 0 0 -0 0</pose>
+      <inertial>
+        <pose>0 0 0 0 -0 0</pose>
+        <mass>0.00005</mass>
+        <inertia>
+          <ixx>0.0001</ixx>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyy>0.0001</iyy>
+          <iyz>0</iyz>
+          <izz>0.0001</izz>
+        </inertia>
+      </inertial>
+      <collision name='segment_6_sphere_collision'>
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <sphere>
+            <radius>0.003</radius>
+          </sphere>
+        </geometry>
+        <surface>
+          <friction>
+            <ode>
+              <mu>0.001</mu>     
+              <mu2>0.001</mu2>  
+            </ode>
+          </friction>
+        </surface>
+      </collision>
+      <visual name='segment_6_sphere_visual'>
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <sphere>
+            <radius>0.003</radius>
+          </sphere>
+        </geometry>
+        <material>
+          <script>
+            <name>Gazebo/Gray</name>
+            <uri>file://media/materials/scripts/gazebo.material</uri>
+          </script>
+        </material>
+      </visual>
+      <self_collide>1</self_collide>
+    </link>
+    <joint name='segment_6_sphere_to_cylinder' type='ball'>
+      <pose relative_to='segment_6_sphere'>0 0 0 0 -0 0</pose>
+      <parent>segment_6_sphere</parent>
+      <child>segment_6_cylinder</child>
+      <axis>
+        <xyz>1 0 0</xyz>
+        <limit>
+          <lower>-3.14</lower>
+          <upper>3.14</upper>
+          <effort>10</effort>
+          <velocity>3</velocity>
+        </limit>
+        <dynamics>
+          <damping>0.1</damping>
+          <friction>0</friction>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name='segment_6_cylinder'>
+      <pose relative_to='segment_6_sphere_to_cylinder'>0 0 0 0 -0 0</pose>
+      <inertial>
+        <pose>0 0 -0.018 0 -0 0</pose>
+        <mass>0.00005</mass>
+        <inertia>
+          <ixx>0.001</ixx>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyy>0.001</iyy>
+          <iyz>0</iyz>
+          <izz>0.001</izz>
+        </inertia>
+      </inertial>
+      <collision name='segment_6_cylinder_collision'>
+        <pose>0 0 -0.018 0 -0 0</pose>
+        <geometry>
+          <cylinder>
+            <length>0.03</length>
+            <radius>0.003</radius>
+          </cylinder>
+        </geometry>
+        <surface>
+          <friction>
+            <ode>
+              <mu>0.001</mu>     
+              <mu2>0.001</mu2>  
+            </ode>
+          </friction>
+        </surface>
+      </collision>
+      <visual name='segment_6_cylinder_visual'>
+        <pose>0 0 -0.018 0 -0 0</pose>
+        <geometry>
+          <cylinder>
+            <length>0.03</length>
+            <radius>0.003</radius>
+          </cylinder>
+        </geometry>
+      </visual>
+      <self_collide>1</self_collide>
+    </link>
+    <joint name='segment_6_cylinder_to_segment_7_sphere' type='ball'>
+      <pose relative_to='segment_6_cylinder'>0 0 -0.036 0 -0 0</pose>
+      <parent>segment_6_cylinder</parent>
+      <child>segment_7_sphere</child>
+      <axis>
+        <xyz>0 1 0</xyz>
+        <limit>
+          <lower>-3.14</lower>
+          <upper>3.14</upper>
+          <effort>10</effort>
+          <velocity>3</velocity>
+        </limit>
+        <dynamics>
+          <damping>0.1</damping>
+          <friction>0</friction>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name='segment_7_sphere'>
+      <pose relative_to='segment_6_cylinder_to_segment_7_sphere'>0 0 0 0 -0 0</pose>
+      <inertial>
+        <pose>0 0 0 0 -0 0</pose>
+        <mass>0.00005</mass>
+        <inertia>
+          <ixx>0.0001</ixx>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyy>0.0001</iyy>
+          <iyz>0</iyz>
+          <izz>0.0001</izz>
+        </inertia>
+      </inertial>
+      <collision name='segment_7_sphere_collision'>
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <sphere>
+            <radius>0.003</radius>
+          </sphere>
+        </geometry>
+        <surface>
+          <friction>
+            <ode>
+              <mu>0.001</mu>     
+              <mu2>0.001</mu2>  
+            </ode>
+          </friction>
+        </surface>
+      </collision>
+      <visual name='segment_7_sphere_visual'>
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <sphere>
+            <radius>0.003</radius>
+          </sphere>
+        </geometry>
+        <material>
+          <script>
+            <name>Gazebo/Gray</name>
+            <uri>file://media/materials/scripts/gazebo.material</uri>
+          </script>
+        </material>
+      </visual>
+      <self_collide>1</self_collide>
+    </link>
+    <joint name='segment_7_sphere_to_cylinder' type='ball'>
+      <pose relative_to='segment_7_sphere'>0 0 0 0 -0 0</pose>
+      <parent>segment_7_sphere</parent>
+      <child>segment_7_cylinder</child>
+      <axis>
+        <xyz>1 0 0</xyz>
+        <limit>
+          <lower>-3.14</lower>
+          <upper>3.14</upper>
+          <effort>10</effort>
+          <velocity>3</velocity>
+        </limit>
+        <dynamics>
+          <damping>0.1</damping>
+          <friction>0</friction>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name='segment_7_cylinder'>
+      <pose relative_to='segment_7_sphere_to_cylinder'>0 0 0 0 -0 0</pose>
+      <inertial>
+        <pose>0 0 -0.018 0 -0 0</pose>
+        <mass>0.00005</mass>
+        <inertia>
+          <ixx>0.001</ixx>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyy>0.001</iyy>
+          <iyz>0</iyz>
+          <izz>0.001</izz>
+        </inertia>
+      </inertial>
+      <collision name='segment_7_cylinder_collision'>
+        <pose>0 0 -0.018 0 -0 0</pose>
+        <geometry>
+          <cylinder>
+            <length>0.03</length>
+            <radius>0.003</radius>
+          </cylinder>
+        </geometry>
+        <surface>
+          <friction>
+            <ode>
+              <mu>0.001</mu>     
+              <mu2>0.001</mu2>  
+            </ode>
+          </friction>
+        </surface>
+      </collision>
+      <visual name='segment_7_cylinder_visual'>
+        <pose>0 0 -0.018 0 -0 0</pose>
+        <geometry>
+          <cylinder>
+            <length>0.03</length>
+            <radius>0.003</radius>
+          </cylinder>
+        </geometry>
+      </visual>
+      <self_collide>1</self_collide>
+    </link>
+    <joint name='segment_7_cylinder_to_segment_8_sphere' type='ball'>
+      <pose relative_to='segment_7_cylinder'>0 0 -0.036 0 -0 0</pose>
+      <parent>segment_7_cylinder</parent>
+      <child>segment_8_sphere</child>
+      <axis>
+        <xyz>0 1 0</xyz>
+        <limit>
+          <lower>-3.14</lower>
+          <upper>3.14</upper>
+          <effort>10</effort>
+          <velocity>3</velocity>
+        </limit>
+        <dynamics>
+          <damping>0.1</damping>
+          <friction>0</friction>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name='segment_8_sphere'>
+      <pose relative_to='segment_7_cylinder_to_segment_8_sphere'>0 0 0 0 -0 0</pose>
+      <inertial>
+        <pose>0 0 0 0 -0 0</pose>
+        <mass>0.00005</mass>
+        <inertia>
+          <ixx>0.0001</ixx>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyy>0.0001</iyy>
+          <iyz>0</iyz>
+          <izz>0.0001</izz>
+        </inertia>
+      </inertial>
+      <collision name='segment_8_sphere_collision'>
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <sphere>
+            <radius>0.003</radius>
+          </sphere>
+        </geometry>
+        <surface>
+          <friction>
+            <ode>
+              <mu>0.001</mu>     
+              <mu2>0.001</mu2>  
+            </ode>
+          </friction>
+        </surface>
+      </collision>
+      <visual name='segment_8_sphere_visual'>
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <sphere>
+            <radius>0.003</radius>
+          </sphere>
+        </geometry>
+        <material>
+          <script>
+            <name>Gazebo/Gray</name>
+            <uri>file://media/materials/scripts/gazebo.material</uri>
+          </script>
+        </material>
+      </visual>
+      <self_collide>1</self_collide>
+    </link>
+    <joint name='segment_8_sphere_to_cylinder' type='ball'>
+      <pose relative_to='segment_8_sphere'>0 0 0 0 -0 0</pose>
+      <parent>segment_8_sphere</parent>
+      <child>segment_8_cylinder</child>
+      <axis>
+        <xyz>1 0 0</xyz>
+        <limit>
+          <lower>-3.14</lower>
+          <upper>3.14</upper>
+          <effort>10</effort>
+          <velocity>3</velocity>
+        </limit>
+        <dynamics>
+          <damping>0.1</damping>
+          <friction>0</friction>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name='segment_8_cylinder'>
+      <pose relative_to='segment_8_sphere_to_cylinder'>0 0 0 0 -0 0</pose>
+      <inertial>
+        <pose>0 0 -0.018 0 -0 0</pose>
+        <mass>0.00005</mass>
+        <inertia>
+          <ixx>0.001</ixx>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyy>0.001</iyy>
+          <iyz>0</iyz>
+          <izz>0.001</izz>
+        </inertia>
+      </inertial>
+      <collision name='segment_8_cylinder_collision'>
+        <pose>0 0 -0.018 0 -0 0</pose>
+        <geometry>
+          <cylinder>
+            <length>0.03</length>
+            <radius>0.003</radius>
+          </cylinder>
+        </geometry>
+        <surface>
+          <friction>
+            <ode>
+              <mu>0.001</mu>     
+              <mu2>0.001</mu2>  
+            </ode>
+          </friction>
+        </surface>
+      </collision>
+      <visual name='segment_8_cylinder_visual'>
+        <pose>0 0 -0.018 0 -0 0</pose>
+        <geometry>
+          <cylinder>
+            <length>0.03</length>
+            <radius>0.003</radius>
+          </cylinder>
+        </geometry>
+      </visual>
+      <self_collide>1</self_collide>
+    </link>
+    <joint name='joint_end_sphere' type='ball'>
+      <pose relative_to='segment_8_cylinder'>0 0 -0.036 0 -0 0</pose> <!-- gripper7 segment 8 comment -->
+      <parent>segment_8_cylinder</parent>
+      <child>end_sphere</child>
+      <axis>
+        <xyz>0 1 0</xyz>
+        <limit>
+          <lower>-1.57</lower>
+          <upper>1.57</upper>
+          <effort>10</effort>
+          <velocity>3</velocity>
+        </limit>
+        <dynamics>
+          <damping>0.1</damping>
+          <friction>0</friction>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name='end_sphere'>
+      <pose relative_to='joint_end_sphere'>0 0 0 0 -0 0</pose>
+      <inertial>
+        <pose>0 0 0 0 -0 0</pose>
+        <mass>0.00005</mass>
+        <inertia>
+          <ixx>0.0001</ixx>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyy>0.0001</iyy>
+          <iyz>0</iyz>
+          <izz>0.0001</izz>
+        </inertia>
+      </inertial>
+      <collision name='end_sphere_collision'>
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <sphere>
+            <radius>0.003</radius>
+          </sphere>
+        </geometry>
+        <surface>
+          <friction>
+            <ode>
+              <mu>0.001</mu>     
+              <mu2>0.001</mu2>  
+            </ode>
+          </friction>
+        </surface>
+      </collision>
+      <visual name='end_sphere_visual'>
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <sphere>
+            <radius>0.003</radius>
+          </sphere>
+        </geometry>
+      </visual>
+    </link>
+    <self_collide>1</self_collide>
+  </model>
+</sdf>

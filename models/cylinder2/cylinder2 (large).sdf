@@ -1,0 +1,543 @@
+<?xml version='1.0'?>
+<sdf version='1.4'>
+  <model name="cylinder2">
+  <static>false</static>   <!-- Dynamic -->
+  <joint name='ground_joint' type='fixed'>
+      <parent>world</parent>
+      <child>body</child>
+  </joint>
+  <link name="body">
+  <pose>0 0 0.2 0 0 0</pose>
+    <inertial>
+          <pose>0 0 0 0 0 0</pose>
+          <inertia>
+              <ixx>0.01</ixx>
+              <ixy>0</ixy>
+              <ixz>0</ixz>
+              <iyy>0.01</iyy>
+              <iyz>0</iyz>
+              <izz>0.01</izz>
+          </inertia>
+          <mass>1.1</mass><!-- larger mass 2.1 lower mass 0.1 -->
+      </inertial>
+    <collision name="collision">
+      <geometry>
+        <cylinder>
+          <radius>.25</radius> <!-- .25 .5 -->
+          <length>.4</length>
+        </cylinder>
+      </geometry>
+      <surface>
+        <friction>
+          <ode>
+            <mu>4.8</mu>   <!-- Slightly lower friction for the object -->
+            <mu2>4.8</mu2>
+          </ode>
+        </friction>
+      </surface>
+    </collision>
+    <visual name="visual">
+      <geometry>
+        <cylinder>
+          <radius>.25</radius>
+          <length>.4</length>
+        </cylinder>
+      </geometry>
+    </visual>
+  </link>
+  <link name="surface1">
+  <pose relative_to="body">0 0.26 0 0 0 0</pose>
+    <inertial>
+          <pose>0 0 0 0 0 0</pose>
+          <inertia>
+              <ixx>0.01</ixx>
+              <ixy>0</ixy>
+              <ixz>0</ixz>
+              <iyy>0.01</iyy>
+              <iyz>0</iyz>
+              <izz>0.01</izz>
+          </inertia>
+          <mass>0.01</mass>
+      </inertial>
+    <collision name="collision">
+      <geometry>
+        <box>
+            <size>0.01 0.02 0.4</size>
+        </box>
+      </geometry>
+      <surface>
+        <friction>
+          <ode>
+            <mu>4.8</mu>   
+            <mu2>4.8</mu2>
+          </ode>
+        </friction>
+      </surface>
+    </collision>
+    <visual name="visual">
+      <geometry>
+        <box>
+            <size>0.01 0.02 0.4</size>
+        </box>
+      </geometry>
+    </visual>
+  </link>
+  <link name="surface2">
+  <pose relative_to="body">0 -0.26 0 0 0 0</pose>
+    <inertial>
+          <pose>0 0 0 0 0 0</pose>
+          <inertia>
+              <ixx>0.01</ixx>
+              <ixy>0</ixy>
+              <ixz>0</ixz>
+              <iyy>0.01</iyy>
+              <iyz>0</iyz>
+              <izz>0.01</izz>
+          </inertia>
+          <mass>0.01</mass>
+      </inertial>
+    <collision name="collision">
+      <geometry>
+        <box>
+            <size>0.01 0.02 0.4</size>
+        </box>
+      </geometry>
+      <surface>
+        <friction>
+          <ode>
+            <mu>4.8</mu>   
+            <mu2>4.8</mu2>
+          </ode>
+        </friction>
+      </surface>
+    </collision>
+    <visual name="visual">
+      <geometry>
+        <box>
+            <size>0.01 0.02 0.4</size>
+        </box>
+      </geometry>
+    </visual>
+  </link>
+  <link name="surface3">
+  <pose relative_to="body">0.26 0 0 0 0 -0.523599</pose>
+    <inertial>
+          <pose>0 0 0 0 0 0</pose>
+          <inertia>
+              <ixx>0.01</ixx>
+              <ixy>0</ixy>
+              <ixz>0</ixz>
+              <iyy>0.01</iyy>
+              <iyz>0</iyz>
+              <izz>0.01</izz>
+          </inertia>
+          <mass>0.01</mass>
+      </inertial>
+    <collision name="collision">
+      <geometry>
+        <box>
+            <size>0.02 0.01 0.4</size>
+        </box>
+      </geometry>
+      <surface>
+        <friction>
+          <ode>
+            <mu>4.8</mu>   
+            <mu2>4.8</mu2>
+          </ode>
+        </friction>
+      </surface>
+    </collision>
+    <visual name="visual">
+      <geometry>
+        <box>
+            <size>0.02 0.01 0.4</size>
+        </box>
+      </geometry>
+    </visual>
+  </link>
+  <link name="surface4">
+  <pose relative_to="body">-0.26 0 0 0 0 0.523599</pose>
+    <inertial>
+          <pose>0 0 0 0 0 0</pose>
+          <inertia>
+              <ixx>0.01</ixx>
+              <ixy>0</ixy>
+              <ixz>0</ixz>
+              <iyy>0.01</iyy>
+              <iyz>0</iyz>
+              <izz>0.01</izz>
+          </inertia>
+          <mass>0.01</mass>
+      </inertial>
+    <collision name="collision">
+      <geometry>
+        <box>
+            <size>0.02 0.01 0.4</size>
+        </box>
+      </geometry>
+      <surface>
+        <friction>
+          <ode>
+            <mu>4.8</mu>   
+            <mu2>4.8</mu2>
+          </ode>
+        </friction>
+      </surface>
+    </collision>
+    <visual name="visual">
+      <geometry>
+        <box>
+            <size>0.02 0.01 0.4</size>
+        </box>
+      </geometry>
+    </visual>
+  </link>
+  <link name="surface5">
+  <pose relative_to="body">-0.1 -0.24 0 0 0 0.523599</pose>
+    <inertial>
+          <pose>0 0 0 0 0 0</pose>
+          <inertia>
+              <ixx>0.01</ixx>
+              <ixy>0</ixy>
+              <ixz>0</ixz>
+              <iyy>0.01</iyy>
+              <iyz>0</iyz>
+              <izz>0.01</izz>
+          </inertia>
+          <mass>0.01</mass>
+      </inertial>
+    <collision name="collision">
+      <geometry>
+        <box>
+            <size>0.02 0.01 0.4</size>
+        </box>
+      </geometry>
+      <surface>
+        <friction>
+          <ode>
+            <mu>4.8</mu>   
+            <mu2>4.8</mu2>
+          </ode>
+        </friction>
+      </surface>
+    </collision>
+    <visual name="visual">
+      <geometry>
+        <box>
+            <size>0.02 0.01 0.4</size>
+        </box>
+      </geometry>
+    </visual>
+  </link>
+  <link name="surface6">
+  <pose relative_to="body">0.1 0.24 0 0 0 0.523599</pose>
+    <inertial>
+          <pose>0 0 0 0 0 0</pose>
+          <inertia>
+              <ixx>0.01</ixx>
+              <ixy>0</ixy>
+              <ixz>0</ixz>
+              <iyy>0.01</iyy>
+              <iyz>0</iyz>
+              <izz>0.01</izz>
+          </inertia>
+          <mass>0.01</mass>
+      </inertial>
+    <collision name="collision">
+      <geometry>
+        <box>
+            <size>0.02 0.01 0.4</size>
+        </box>
+      </geometry>
+      <surface>
+        <friction>
+          <ode>
+            <mu>4.8</mu>   
+            <mu2>4.8</mu2>
+          </ode>
+        </friction>
+      </surface>
+    </collision>
+    <visual name="visual">
+      <geometry>
+        <box>
+            <size>0.02 0.01 0.4</size>
+        </box>
+      </geometry>
+    </visual>
+  </link>
+  <link name="surface7">
+  <pose relative_to="body">-0.1 0.24 0 0 0 0</pose>
+    <inertial>
+          <pose>0 0 0 0 0 0</pose>
+          <inertia>
+              <ixx>0.01</ixx>
+              <ixy>0</ixy>
+              <ixz>0</ixz>
+              <iyy>0.01</iyy>
+              <iyz>0</iyz>
+              <izz>0.01</izz>
+          </inertia>
+          <mass>0.01</mass>
+      </inertial>
+    <collision name="collision">
+      <geometry>
+        <box>
+            <size>0.02 0.01 0.4</size>
+        </box>
+      </geometry>
+      <surface>
+        <friction>
+          <ode>
+            <mu>4.8</mu>   
+            <mu2>4.8</mu2>
+          </ode>
+        </friction>
+      </surface>
+    </collision>
+    <visual name="visual">
+      <geometry>
+        <box>
+            <size>0.02 0.01 0.4</size>
+        </box>
+      </geometry>
+    </visual>
+  </link>
+  <link name="surface8">
+  <pose relative_to="body">0.1 -0.24 0 0 0 0</pose>
+    <inertial>
+          <pose>0 0 0 0 0 0</pose>
+          <inertia>
+              <ixx>0.01</ixx>
+              <ixy>0</ixy>
+              <ixz>0</ixz>
+              <iyy>0.01</iyy>
+              <iyz>0</iyz>
+              <izz>0.01</izz>
+          </inertia>
+          <mass>0.01</mass>
+      </inertial>
+    <collision name="collision">
+      <geometry>
+        <box>
+            <size>0.02 0.01 0.4</size>
+        </box>
+      </geometry>
+      <surface>
+        <friction>
+          <ode>
+            <mu>4.8</mu>   
+            <mu2>4.8</mu2>
+          </ode>
+        </friction>
+      </surface>
+    </collision>
+    <visual name="visual">
+      <geometry>
+        <box>
+            <size>0.02 0.01 0.4</size>
+        </box>
+      </geometry>
+    </visual>
+  </link>
+  <link name="surface9">
+  <pose relative_to="body">0.22 0.15 0 0 0 0.698132</pose>
+    <inertial>
+          <pose>0 0 0 0 0 0</pose>
+          <inertia>
+              <ixx>0.01</ixx>
+              <ixy>0</ixy>
+              <ixz>0</ixz>
+              <iyy>0.01</iyy>
+              <iyz>0</iyz>
+              <izz>0.01</izz>
+          </inertia>
+          <mass>0.01</mass>
+      </inertial>
+    <collision name="collision">
+      <geometry>
+        <box>
+            <size>0.02 0.01 0.4</size>
+        </box>
+      </geometry>
+      <surface>
+        <friction>
+          <ode>
+            <mu>4.8</mu>   
+            <mu2>4.8</mu2>
+          </ode>
+        </friction>
+      </surface>
+    </collision>
+    <visual name="visual">
+      <geometry>
+        <box>
+            <size>0.02 0.01 0.4</size>
+        </box>
+      </geometry>
+    </visual>
+  </link>
+  <link name="surface10">
+  <pose relative_to="body">-0.22 0.15 0 0 0 0.698132</pose>
+    <inertial>
+          <pose>0 0 0 0 0 0</pose>
+          <inertia>
+              <ixx>0.01</ixx>
+              <ixy>0</ixy>
+              <ixz>0</ixz>
+              <iyy>0.01</iyy>
+              <iyz>0</iyz>
+              <izz>0.01</izz>
+          </inertia>
+          <mass>0.01</mass>
+      </inertial>
+    <collision name="collision">
+      <geometry>
+        <box>
+            <size>0.02 0.01 0.4</size>
+        </box>
+      </geometry>
+      <surface>
+        <friction>
+          <ode>
+            <mu>4.8</mu>   
+            <mu2>4.8</mu2>
+          </ode>
+        </friction>
+      </surface>
+    </collision>
+    <visual name="visual">
+      <geometry>
+        <box>
+            <size>0.02 0.01 0.4</size>
+        </box>
+      </geometry>
+    </visual>
+  </link>
+  <link name="surface11">
+  <pose relative_to="body">0.22 -0.15 0 0 0 0.698132</pose>
+    <inertial>
+          <pose>0 0 0 0 0 0</pose>
+          <inertia>
+              <ixx>0.01</ixx>
+              <ixy>0</ixy>
+              <ixz>0</ixz>
+              <iyy>0.01</iyy>
+              <iyz>0</iyz>
+              <izz>0.01</izz>
+          </inertia>
+          <mass>0.01</mass>
+      </inertial>
+    <collision name="collision">
+      <geometry>
+        <box>
+            <size>0.02 0.01 0.4</size>
+        </box>
+      </geometry>
+      <surface>
+        <friction>
+          <ode>
+            <mu>4.8</mu>   
+            <mu2>4.8</mu2>
+          </ode>
+        </friction>
+      </surface>
+    </collision>
+    <visual name="visual">
+      <geometry>
+        <box>
+            <size>0.02 0.01 0.4</size>
+        </box>
+      </geometry>
+    </visual>
+  </link>
+  <link name="surface12">
+  <pose relative_to="body">-0.22 -0.15 0 0 0 0.698132</pose>
+    <inertial>
+          <pose>0 0 0 0 0 0</pose>
+          <inertia>
+              <ixx>0.01</ixx>
+              <ixy>0</ixy>
+              <ixz>0</ixz>
+              <iyy>0.01</iyy>
+              <iyz>0</iyz>
+              <izz>0.01</izz>
+          </inertia>
+          <mass>0.01</mass>
+      </inertial>
+    <collision name="collision">
+      <geometry>
+        <box>
+            <size>0.02 0.01 0.4</size>
+        </box>
+      </geometry>
+      <surface>
+        <friction>
+          <ode>
+            <mu>4.8</mu>   
+            <mu2>4.8</mu2>
+          </ode>
+        </friction>
+      </surface>
+    </collision>
+    <visual name="visual">
+      <geometry>
+        <box>
+            <size>0.02 0.01 0.4</size>
+        </box>
+      </geometry>
+    </visual>
+  </link>
+
+   <joint name='joint1' type='fixed'>
+        <parent>body</parent>
+        <child>surface1</child>
+    </joint>
+    <joint name='joint2' type='fixed'>
+        <parent>body</parent>
+        <child>surface2</child>
+    </joint>
+    <joint name='joint3' type='fixed'>
+        <parent>body</parent>
+        <child>surface3</child>
+    </joint>
+    <joint name='joint4' type='fixed'>
+        <parent>body</parent>
+        <child>surface4</child>
+    </joint>
+    <joint name='joint5' type='fixed'>
+        <parent>body</parent>
+        <child>surface5</child>
+    </joint>
+    <joint name='joint6' type='fixed'>
+        <parent>body</parent>
+        <child>surface6</child>
+    </joint>
+    <joint name='joint7' type='fixed'>
+        <parent>body</parent>
+        <child>surface7</child>
+    </joint>
+    <joint name='joint8' type='fixed'>
+        <parent>body</parent>
+        <child>surface8</child>
+    </joint>
+    <joint name='joint9' type='fixed'>
+        <parent>body</parent>
+        <child>surface9</child>
+    </joint>
+    <joint name='joint10' type='fixed'>
+        <parent>body</parent>
+        <child>surface10</child>
+    </joint>
+    <joint name='joint11' type='fixed'>
+        <parent>body</parent>
+        <child>surface11</child>
+    </joint>
+    <joint name='joint12' type='fixed'>
+        <parent>body</parent>
+        <child>surface12</child>
+    </joint>
+
+  </model>
+</sdf>

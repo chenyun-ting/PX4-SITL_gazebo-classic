@@ -1,0 +1,174 @@
+<?xml version="1.0"?>
+<sdf version="1.6">
+    <model name="gripper_v8">
+        <include>
+            <uri>model://gripper_v2c</uri> <!-- gripper with holes -->
+            <pose>0 0 0.0 0 0 0</pose>
+        </include>
+        
+        <link name="wheel">
+            <pose relative_to='gripper_v2c'>-0.38 0 0.1 1.5708 0 0</pose>
+            <inertial>
+            <inertia>
+                <ixx>0.01</ixx>
+                <ixy>0</ixy>
+                <ixz>0</ixz>
+                <iyy>0.01</iyy>
+                <iyz>0</iyz>
+                <izz>0.01</izz>
+            </inertia>
+                <mass>2</mass>
+            </inertial>
+            <collision name="collision">
+            <pose>0 0 0 0 0 0 </pose>
+            <geometry>
+                <cylinder>
+                    <radius>0.1</radius>
+                    <length>0.25</length>
+                </cylinder>
+            </geometry>
+            </collision>
+            <visual name="visual">
+            <pose>0 0 0 0 0 0 </pose>
+            <geometry>
+                <cylinder>
+                    <radius>0.1</radius>
+                    <length>0.25</length>
+                </cylinder>
+            </geometry>
+            </visual>
+        </link>
+        <joint name='wheel_gripper' type='revolute'>
+            <parent>gripper_v2c::riser</parent>
+            <child>wheel</child>
+            <pose>0 0 0 0 -0 0</pose>
+            <axis>
+                <xyz>0 0 1</xyz>
+                <limit>
+                <lower>0</lower>
+                <upper>100</upper>
+                </limit>
+            </axis>
+        </joint>
+
+        <!-- LEFT SIDE -->
+        <!-- cable joints -->
+        <include>
+            <uri>model://cable_model4</uri> <!-- longer -->
+            <name>riser_left_cable_model4</name>
+            <pose>-0.003 0.025 0.1 0 0 3.14159</pose>
+        </include>
+
+        <include>
+            <uri>model://cable_model6a</uri> <!-- curved -->
+            <name>curved_left_cable_model6</name>
+            <pose>0.001 0.029 0.1 0 0 0</pose>
+        </include>
+
+        <include>
+            <uri>model://cable_model4a</uri> <!-- longer 0.115 0.205 0.1 0 0 1.0472-->
+            <name>left_cable_model4</name>
+            <pose>0.155 0.105 0.1 0 0 1.0472</pose>
+        </include>
+
+        <include>
+            <uri>model://cable_model3a</uri> <!-- tip 0.262 0.46 0 0 0 0.436332-->
+            <name>left_cable_model3a</name>
+            <pose>0.336 0.422 0 0 0 0.436332</pose>
+        </include>
+
+        <joint name='ball_joint_riser_left' type='ball'>
+            <parent>riser_left_cable_model4::segment_1_sphere</parent>
+            <child>curved_left_cable_model6::segment_1_sphere</child>
+            <pose>0 0 0 0 -0 0</pose>
+        </joint>
+        <joint name='ball_joint_link_left' type='ball'>
+            <parent>curved_left_cable_model6::end_sphere</parent>
+            <child>left_cable_model4::segment_1_sphere</child>
+            <pose>0 0 0 0 -0 0</pose>
+        </joint>
+        <joint name='ball_joint_tip_left' type='ball'>
+            <parent>left_cable_model4::end_sphere</parent>
+            <child>left_cable_model3a::segment_1_sphere</child>
+            <pose>0 0 0 0 -0 0</pose>
+        </joint>
+
+        <!-- end joints -->
+        <joint name='revolute_joint_left' type='ball'>
+            <parent>left_cable_model3a::end_sphere</parent>
+            <child>gripper_v2c::left_finger_tip</child>
+            <pose>0 0 0 0 -0 0</pose>
+            <axis>
+                <xyz>0 0 1</xyz>
+            </axis>
+        </joint>
+        <joint name='wheel_joint_left' type='revolute'>
+            <parent>riser_left_cable_model4::end_sphere</parent>
+            <child>wheel</child>
+            <pose>0 0 0 0 -0 0</pose>
+            <axis>
+                <xyz>0 1 0</xyz>
+            </axis>
+        </joint>
+
+        <!-- RIGHT SIDE -->
+        <!-- cable joints -->
+        <include>
+            <uri>model://cable_model4</uri> <!-- longer -->
+            <name>riser_right_cable_model4</name>
+            <pose>-0.003 -0.025 0.1 0 0 3.14159</pose>
+        </include>
+
+        <include>
+            <uri>model://cable_model5a</uri> <!-- curved -->
+            <name>curved_right_cable_model5</name>
+            <pose>0.001 -0.029 0.1 0 0 0</pose>
+        </include>
+
+        <include>
+            <uri>model://cable_model4a</uri> <!-- longer -->
+            <name>right_cable_model4</name>
+            <pose>0.155 -0.105 0.1 0 0 -1.0472</pose>
+        </include>
+
+        <include>
+            <uri>model://cable_model3a</uri> <!-- tip -->
+            <name>right_cable_model3a</name>
+            <pose>0.336 -0.422 0 0 0 -0.436332</pose>
+        </include>
+
+        <joint name='ball_joint_riser_right' type='ball'>
+            <parent>riser_right_cable_model4::segment_1_sphere</parent>
+            <child>curved_right_cable_model5::segment_1_sphere</child>
+            <pose>0 0 0 0 -0 0</pose>
+        </joint>
+        <joint name='ball_joint_link_right' type='ball'>
+            <parent>curved_right_cable_model5::end_sphere</parent>
+            <child>right_cable_model4::segment_1_sphere</child>
+            <pose>0 0 0 0 -0 0</pose>
+        </joint>
+        <joint name='ball_joint_tip_right' type='ball'>
+            <parent>right_cable_model4::end_sphere</parent>
+            <child>right_cable_model3a::segment_1_sphere</child>
+            <pose>0 0 0 0 -0 0</pose>
+        </joint>
+
+        <!-- end joints -->
+        <joint name='revolute_joint_right' type='ball'>
+            <parent>right_cable_model3a::end_sphere</parent>
+            <child>gripper_v2c::right_finger_tip</child>
+            <pose>0 0 0 0 -0 0</pose>
+            <axis>
+                <xyz>0 0 1</xyz>
+            </axis>
+        </joint>
+        <joint name='wheel_joint_right' type='revolute'>
+            <parent>riser_right_cable_model4::end_sphere</parent>
+            <child>wheel</child>
+            <pose>0 0 0 0 -0 0</pose>
+            <axis>
+                <xyz>0 1 0</xyz>
+            </axis>
+        </joint>
+    </model>
+</sdf>

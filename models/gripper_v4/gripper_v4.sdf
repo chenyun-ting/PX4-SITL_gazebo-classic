@@ -1,0 +1,67 @@
+<?xml version="1.0"?>
+<sdf version="1.6">
+    <model name="gripper_v4">
+        <include>
+            <uri>model://gripper_v2</uri>
+            <pose>0 0 0.0 0 0 0</pose>
+        </include>
+        <!-- cable joints -->
+        <include>
+            <uri>model://cable_model2</uri>
+            <pose>0 -0.12 0 0 0 1.5708</pose>
+        </include>
+
+        <include>
+            <uri>model://cable_model</uri>
+            <pose>-0.005 0.12 0 0 0 1.0472</pose>
+        </include>
+
+        <joint name='ball_joint_left' type='ball'>
+            <parent>cable_model::segment_1_sphere</parent>
+            <child>cable_model2::end_sphere</child>
+            <pose>0 0 0 0 -0 0</pose>
+        </joint>
+        <!-- pulling mechanism -->
+        <joint name='palm_JOINT_1' type='prismatic'>
+            <parent>gripper_v2::palm</parent>
+            <child>cable_model2::segment_8_cylinder</child>
+            <pose>0 0 0 0 -0 0</pose>
+            <axis>
+                <xyz>0 -0.01 1</xyz>
+                <limit>
+                <lower>0</lower>
+                <upper>10</upper>
+                <effort>-1</effort>
+                <velocity>-1</velocity>
+                </limit>
+                <dynamics>
+                <spring_reference>0</spring_reference>
+                <spring_stiffness>0</spring_stiffness>
+                <damping>0</damping>
+                </dynamics>
+            </axis>
+            <physics>
+                <ode>
+                <limit>
+                    <cfm>0</cfm>
+                    <erp>0.2</erp>
+                </limit>
+                <suspension>
+                    <cfm>0</cfm>
+                    <erp>0.2</erp>
+                </suspension>
+                </ode>
+            </physics>
+        </joint>
+        <!-- end joints -->
+        <joint name='revolute_joint_left' type='revolute'>
+            <parent>cable_model::segment_20_sphere</parent>
+            <child>gripper_v2::left_finger</child>
+            <pose>0 0 0 0 -0 0</pose>
+            <axis>
+                <xyz>0 0 1</xyz>
+            </axis>
+        </joint>
+
+    </model>
+</sdf>

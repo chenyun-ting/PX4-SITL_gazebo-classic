@@ -1,0 +1,154 @@
+<?xml version="1.0"?>
+<sdf version="1.6">
+    <model name="gripper_v6">
+        <include>
+            <uri>model://gripper_v2a</uri> <!-- gripper with holes -->
+            <pose>0 0 0.0 0 0 0</pose>
+        </include>
+        
+        <!-- LEFT SIDE -->
+        <!-- cable joints -->
+        <include>
+            <uri>model://cable_model4</uri> <!-- longer -->
+            <name>riser_left_cable_model4</name>
+            <pose>-0.003 0.025 0 0 0 3.14159</pose>
+        </include>
+
+        <include>
+            <uri>model://cable_model6</uri> <!-- curved -->
+            <name>curved_left_cable_model6</name>
+            <pose>0.001 0.029 0 0 0 0</pose>
+        </include>
+
+        <include>
+            <uri>model://cable_model4</uri> <!-- longer -->
+            <name>left_cable_model4</name>
+            <pose>0.09 0.22 0 0 0 1.0472</pose>
+        </include>
+
+        <joint name='ball_joint_riser_left' type='ball'>
+            <parent>riser_left_cable_model4::segment_1_sphere</parent>
+            <child>curved_left_cable_model6::segment_1_sphere</child>
+            <pose>0 0 0 0 -0 0</pose>
+        </joint>
+        <joint name='ball_joint_link_left' type='ball'>
+            <parent>curved_left_cable_model6::end_sphere</parent>
+            <child>left_cable_model4::segment_1_sphere</child>
+            <pose>0 0 0 0 -0 0</pose>
+        </joint>
+        <!-- pulling mechanism -->
+        <joint name='riser_JOINT_1' type='prismatic'>
+            <parent>gripper_v2a::riser</parent>
+            <child>riser_left_cable_model4::segment_7_cylinder</child>
+            <pose>0 0 0 0 -0 0</pose>
+            <axis>
+                <xyz>0 -0.01 1</xyz>
+                <limit>
+                <lower>-10</lower>
+                <upper>0</upper>
+                <effort>-1</effort>
+                <velocity>-1</velocity>
+                </limit>
+                <dynamics>
+                <spring_reference>0</spring_reference>
+                <spring_stiffness>0</spring_stiffness>
+                <damping>0</damping>
+                </dynamics>
+            </axis>
+            <physics>
+                <ode>
+                <limit>
+                    <cfm>0</cfm>
+                    <erp>0.2</erp>
+                </limit>
+                <suspension>
+                    <cfm>0</cfm>
+                    <erp>0.2</erp>
+                </suspension>
+                </ode>
+            </physics>
+        </joint>
+        <!-- end joints -->
+        <joint name='revolute_joint_left' type='revolute'>
+            <parent>left_cable_model4::end_sphere</parent>
+            <child>gripper_v2a::left_finger</child>
+            <pose>0 0 0 0 -0 0</pose>
+            <axis>
+                <xyz>0 0 1</xyz>
+            </axis>
+        </joint>
+
+        <!-- RIGHT SIDE -->
+        <!-- cable joints -->
+        <include>
+            <uri>model://cable_model4</uri> <!-- longer -->
+            <name>riser_right_cable_model4</name>
+            <pose>-0.003 -0.025 0 0 0 3.14159</pose>
+        </include>
+
+        <include>
+            <uri>model://cable_model5</uri> <!-- curved -->
+            <name>curved_right_cable_model5</name>
+            <pose>0.001 -0.029 0 0 0 0</pose>
+        </include>
+
+        <include>
+            <uri>model://cable_model4</uri> <!-- longer -->
+            <name>right_cable_model4</name>
+            <pose>0.09 -0.22 0 0 0 -1.0472</pose>
+        </include>
+
+        <joint name='ball_joint_riser_right' type='ball'>
+            <parent>riser_right_cable_model4::segment_1_sphere</parent>
+            <child>curved_right_cable_model5::segment_1_sphere</child>
+            <pose>0 0 0 0 -0 0</pose>
+        </joint>
+        <joint name='ball_joint_link_right' type='ball'>
+            <parent>curved_right_cable_model5::end_sphere</parent>
+            <child>right_cable_model4::segment_1_sphere</child>
+            <pose>0 0 0 0 -0 0</pose>
+        </joint>
+
+        <!-- pulling mechanism -->
+        <joint name='riser_JOINT_2' type='prismatic'>
+            <parent>gripper_v2a::riser</parent>
+            <child>riser_right_cable_model4::segment_7_cylinder</child>
+            <pose>0 0 0 0 -0 0</pose>
+            <axis>
+                <xyz>0 -0.01 1</xyz>
+                <limit>
+                <lower>-10</lower>
+                <upper>0</upper>
+                <effort>-1</effort>
+                <velocity>-1</velocity>
+                </limit>
+                <dynamics>
+                <spring_reference>0</spring_reference>
+                <spring_stiffness>0</spring_stiffness>
+                <damping>0</damping>
+                </dynamics>
+            </axis>
+            <physics>
+                <ode>
+                <limit>
+                    <cfm>0</cfm>
+                    <erp>0.2</erp>
+                </limit>
+                <suspension>
+                    <cfm>0</cfm>
+                    <erp>0.2</erp>
+                </suspension>
+                </ode>
+            </physics>
+        </joint>
+        <!-- end joints -->
+        <joint name='revolute_joint_right' type='revolute'>
+            <parent>right_cable_model4::end_sphere</parent>
+            <child>gripper_v2a::right_finger</child>
+            <pose>0 0 0 0 -0 0</pose>
+            <axis>
+                <xyz>0 0 1</xyz>
+            </axis>
+        </joint>
+    </model>
+</sdf>

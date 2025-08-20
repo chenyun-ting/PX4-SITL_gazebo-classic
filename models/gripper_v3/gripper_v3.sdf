@@ -1,0 +1,94 @@
+<?xml version="1.0"?>
+<sdf version="1.6">
+    <model name="gripper_v3">
+        <include>
+            <uri>model://gripper_v1</uri>
+            <pose>0 0 0.0 0 0 0</pose>
+        </include>
+
+        <include>
+            <uri>model://cable_model</uri>
+            <pose>-0.4 0 0.0 0 0 0</pose>
+        </include>
+
+        <joint name='ground_gripper_joint' type='fixed'>
+            <parent>world</parent>
+            <child>gripper_v1::riser</child>
+            <!-- <pose>0 0 0 0 -0 0</pose> -->
+        </joint>
+
+        <joint name='riser_JOINT_1' type='prismatic'>
+            <parent>gripper_v1::riser</parent>
+            <child>cable_model::segment_10_cylinder</child>
+            <pose>0 0 0 0 -0 0</pose>
+            <axis>
+                <xyz>0 -0.01 1</xyz>
+                <limit>
+                <lower>0</lower>
+                <upper>10</upper>
+                <effort>-1</effort>
+                <velocity>-1</velocity>
+                </limit>
+                <dynamics>
+                <spring_reference>0</spring_reference>
+                <spring_stiffness>0</spring_stiffness>
+                <damping>0</damping>
+                </dynamics>
+            </axis>
+            <physics>
+                <ode>
+                <limit>
+                    <cfm>0</cfm>
+                    <erp>0.2</erp>
+                </limit>
+                <suspension>
+                    <cfm>0</cfm>
+                    <erp>0.2</erp>
+                </suspension>
+                </ode>
+            </physics>
+        </joint>
+
+        <!-- <joint name='revolute_joint_right' type='revolute'>
+            <parent>cable_model::end_sphere</parent>
+            <child>gripper_v1::right_finger_tip</child>
+            <pose>0 -0.1 0 0 -0 0</pose>
+            <axis>
+                <xyz>0 0 1</xyz>
+            </axis>
+        </joint>
+        <joint name='revolute_joint_left' type='revolute'>
+            <parent>cable_model::end_sphere</parent>
+            <child>gripper_v1::left_finger_tip</child>
+            <pose>0 -0.1 0 0 -0 0</pose>
+            <axis>
+                <xyz>0 0 1</xyz>
+            </axis>
+        </joint> -->
+
+        <joint name='revolute_joint_right' type='revolute'>
+            <parent>cable_model::end_sphere</parent>
+            <child>gripper_v1::right_finger_tip</child>
+            <pose>0 -0.1 0 0 -0 0</pose>
+            <axis>
+                <!-- <limit>
+                    <lower>-0.4</lower>
+                    <upper>0.4</upper>
+                </limit> -->
+                <xyz>0 0 1</xyz>
+            </axis>
+        </joint>
+        <joint name='revolute_joint_left' type='revolute'>
+            <parent>cable_model::end_sphere</parent>
+            <child>gripper_v1::left_finger_tip</child>
+            <pose>0 -0.1 0 0 -0 0</pose>
+            <axis>
+                <!-- <limit>
+                    <lower>-0.4</lower>
+                    <upper>0.4</upper>
+                </limit> -->
+                <xyz>0 0 1</xyz>
+            </axis>
+        </joint>
+    </model>
+</sdf>

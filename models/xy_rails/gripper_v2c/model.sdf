@@ -1,0 +1,728 @@
+<?xml version="1.0"?>
+<sdf version="1.4">
+    <model name="gripper_v2c">
+    <joint name='ground_gripper_joint' type='fixed'>
+        <parent>world</parent>
+        <child>base</child>
+    </joint>
+    <link name="base">
+        <pose>-0.15 0.0 0.05 0 0 0</pose>
+        <inertial>
+          <pose>0 0 -0.5 0 0 0</pose>
+          <inertia>
+              <ixx>0.01</ixx>
+              <ixy>0</ixy>
+              <ixz>0</ixz>
+              <iyy>0.01</iyy>
+              <iyz>0</iyz>
+              <izz>0.01</izz>
+          </inertia>
+          <mass>10.0</mass>
+        </inertial>
+        <collision name="collision">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+            <box>
+                <size>0.2 0.45 0.1</size>
+            </box>
+        </geometry>
+        </collision>
+        <visual name="visual">
+        <geometry>
+            <box>
+                <size>0.2 0.45 0.1</size>
+            </box>
+        </geometry>
+        </visual>
+    </link>
+    <link name="riser">
+        <pose>-0.15 0.0 0.15 0 0 0</pose>
+        <inertial>
+          <pose>0 0 -0.5 0 0 0</pose>
+          <inertia>
+              <ixx>0.01</ixx>
+              <ixy>0</ixy>
+              <ixz>0</ixz>
+              <iyy>0.01</iyy>
+              <iyz>0</iyz>
+              <izz>0.01</izz>
+          </inertia>
+          <mass>10.0</mass>
+        </inertial>
+        <collision name="collisiontop"> <!-- CHANGE -->
+        <pose>0 0 0.0275 1.57 0 0</pose>
+        <geometry>
+            <box>
+                <size>0.2 0.045 0.06</size>
+            </box>
+        </geometry>
+        </collision>
+        <collision name="collisionbottom">
+        <pose>0 0 -0.0275 1.57 0 0</pose>
+        <geometry>
+            <box>
+                <size>0.2 0.045 0.06</size>
+            </box>
+        </geometry>
+        </collision>
+        <collision name="collisionleft">
+        <pose>0 0.065 0 1.57 0 0</pose>
+        <geometry>
+            <box>
+                <size>0.2 0.1 0.07</size>
+            </box>
+        </geometry>
+        </collision>
+        <collision name="collisionright">
+        <pose>0 -0.065 0 1.57 0 0</pose>
+        <geometry>
+            <box>
+                <size>0.2 0.1 0.07</size>
+            </box>
+        </geometry>
+        </collision>
+        <collision name="collisionmiddle">
+        <pose>0 0 0 1.57 0 0</pose>
+        <geometry>
+            <box>
+                <size>0.2 0.01 0.04</size>
+            </box>
+        </geometry>
+        </collision>
+        <visual name="visual">
+        <geometry>
+            <box>
+                <size>0.2 0.45 0.1</size>
+            </box>
+        </geometry>
+        </visual>
+    </link>
+    <link name="left_finger_link">
+        <pose relative_to='riser'>0.2 0.125 0 0 0 -0.52359</pose>
+        <inertial>
+          <inertia>
+              <ixx>0.01</ixx>
+              <ixy>0</ixy>
+              <ixz>0</ixz>
+              <iyy>0.01</iyy>
+              <iyz>0</iyz>
+              <izz>0.01</izz>
+          </inertia>
+            <mass>0.1</mass>
+        </inertial>
+        <collision name="collisiontop">
+        <pose>0 0 0.0275 0 0 0 </pose>
+        <geometry>
+            <cylinder>
+                <radius>0.1</radius>
+                <length>0.045</length>
+            </cylinder>
+        </geometry>
+        </collision>
+        <collision name="collisionmiddle">
+        <geometry>
+            <cylinder>
+                <radius>0.09</radius>
+                <length>0.01</length>
+            </cylinder>
+        </geometry>
+        </collision>
+        <collision name="collisionbottom">
+        <pose>0 0 -0.0275 0 0 0 </pose>
+        <geometry>
+            <cylinder>
+                <radius>0.1</radius>
+                <length>0.045</length>
+            </cylinder>
+        </geometry>
+        </collision>
+        <visual name="visualtop">
+        <pose>0 0 0.0275 0 0 0 </pose>
+        <geometry>
+            <cylinder>
+                <radius>0.1</radius>
+                <length>0.045</length>
+            </cylinder>
+        </geometry>
+        </visual>
+        <visual name="visualmiddle">
+        <geometry>
+            <cylinder>
+                <radius>0.09</radius>
+                <length>0.01</length>
+            </cylinder>
+        </geometry>
+        </visual>
+        <visual name="visualbottom">
+        <pose>0 0 -0.0275 0 0 0 </pose>
+        <geometry>
+            <cylinder>
+                <radius>0.1</radius>
+                <length>0.045</length>
+            </cylinder>
+        </geometry>
+        </visual>
+    </link>
+    <link name="left_stopper">
+        <pose relative_to='left_finger_link'>0.10625 0 0 0 0 0</pose>
+        <inertial>
+          <inertia>
+              <ixx>0.01</ixx>
+              <ixy>0</ixy>
+              <ixz>0</ixz>
+              <iyy>0.01</iyy>
+              <iyz>0</iyz>
+              <izz>0.01</izz>
+          </inertia>
+          <mass>0.1</mass>
+        </inertial>
+        <collision name="collision">
+        <geometry>
+            <box>
+                <size>0.0125 0.05 0.1</size>
+            </box>
+        </geometry>
+        </collision>
+        <visual name="visual">
+        <geometry>
+            <box>
+                <size>0.0125 0.05 0.1</size>
+            </box>
+        </geometry>
+        </visual>
+    </link>
+    <joint name="left_stopper" type="fixed">
+        <child>left_stopper</child>
+        <parent>left_finger_link</parent>
+    </joint>
+    <link name="left_finger">
+        <pose relative_to='left_finger_link'>0.08 0.25 0 0 0 0</pose>
+        <inertial>
+          <inertia>
+              <ixx>0.01</ixx>
+              <ixy>0</ixy>
+              <ixz>0</ixz>
+              <iyy>0.01</iyy>
+              <iyz>0</iyz>
+              <izz>0.01</izz>
+          </inertia>
+          <mass>0.1</mass>
+        </inertial>
+        <collision name="collisionleft">
+        <pose>0.0375 0 0 1.57 0 0</pose>
+        <geometry>
+            <box>
+                <size>0.025 0.1 0.3</size>
+            </box>
+        </geometry>
+        <surface>
+            <friction>
+            <ode>
+                <mu>1</mu>   <!-- High friction to help with gripping -->
+                <mu2>1</mu2> <!-- Same friction in both directions -->
+            </ode>
+            </friction>
+        </surface>
+        </collision>
+        <collision name="collisionright">
+        <pose>-0.0175 0 0 1.57 0 0</pose>
+        <geometry>
+            <box>
+                <size>0.065 0.1 0.3</size>
+            </box>
+        </geometry>
+        </collision>
+        <collision name="collisiontop">
+        <pose>0.02 0 0.0275 1.57 0 0</pose>
+        <geometry>
+            <box>
+                <size>0.01 0.045 0.3</size>
+            </box>
+        </geometry>
+        </collision>
+        <collision name="collisionbottom">
+        <pose>0.02 0 -0.0275 1.57 0 0</pose>
+        <geometry>
+            <box>
+                <size>0.01 0.045 0.3</size>
+            </box>
+        </geometry>
+        </collision>
+        <visual name="visual">
+        <pose>0 0 0 1.57 0 0</pose>
+        <geometry>
+            <mesh>
+              <scale>1 1 1</scale>
+              <uri>model://gripper_v2/meshes/gripper_finger2.stl</uri>
+            </mesh>
+        </geometry>
+        <material>
+            <script>Gazebo/Blue</script>
+        </material>
+        </visual>
+    </link>
+    <link name="left_finger_tip_link">
+        <pose relative_to='left_finger'>-0.03 0.21 0 0 0 -0.645772</pose>
+        <inertial>
+          <inertia>
+              <ixx>0.01</ixx>
+              <ixy>0</ixy>
+              <ixz>0</ixz>
+              <iyy>0.01</iyy>
+              <iyz>0</iyz>
+              <izz>0.01</izz>
+          </inertia>
+            <mass>0.1</mass>
+        </inertial>
+        <collision name="collisiontop">
+        <pose>0 0 0.0275 0 0 0 </pose>
+        <geometry>
+            <cylinder>
+                <radius>0.06</radius>
+                <length>0.045</length>
+            </cylinder>
+        </geometry>
+        </collision>
+        <collision name="collisionmiddle">
+        <geometry>
+            <cylinder>
+                <radius>0.05</radius>
+                <length>0.01</length>
+            </cylinder>
+        </geometry>
+        </collision>
+        <collision name="collisionbottom">
+        <pose>0 0 -0.0275 0 0 0 </pose>
+        <geometry>
+            <cylinder>
+                <radius>0.06</radius>
+                <length>0.045</length>
+            </cylinder>
+        </geometry>
+        </collision>
+        <visual name="visualtop">
+        <pose>0 0 0.0275 0 0 0 </pose>
+        <geometry>
+            <cylinder>
+                <radius>0.06</radius>
+                <length>0.045</length>
+            </cylinder>
+        </geometry>
+        </visual>
+        <visual name="visualmiddle">
+        <geometry>
+            <cylinder>
+                <radius>0.05</radius>
+                <length>0.01</length>
+            </cylinder>
+        </geometry>
+        </visual>
+        <visual name="visualbottom">
+        <pose>0 0 -0.0275 0 0 0 </pose>
+        <geometry>
+            <cylinder>
+                <radius>0.06</radius>
+                <length>0.045</length>
+            </cylinder>
+        </geometry>
+        </visual>
+    </link>
+    <link name="left_finger_tip">
+        <pose relative_to='left_finger_tip_link'>0.03 0.16 0 0 0 0</pose>
+        <inertial>
+          <inertia>
+              <ixx>0.01</ixx>
+              <ixy>0</ixy>
+              <ixz>0</ixz>
+              <iyy>0.01</iyy>
+              <iyz>0</iyz>
+              <izz>0.01</izz>
+          </inertia>
+            <mass>0.1</mass>
+        </inertial>
+        <collision name="collision">
+        <geometry>
+            <box>
+                <size>0.1 0.2 0.1</size>
+            </box>
+        </geometry>
+        <surface>
+            <friction>
+            <ode>
+                <mu>1</mu>   <!-- High friction to help with gripping -->
+                <mu2>1</mu2> <!-- Same friction in both directions -->
+            </ode>
+            </friction>
+        </surface>
+        </collision>
+        <visual name="visual">
+        <geometry>
+            <box>
+                <size>0.1 0.2 0.1</size>
+            </box>
+        </geometry>
+        <material>
+            <script>Gazebo/Blue</script>
+        </material>
+        </visual>
+    </link>
+    <link name="right_finger_link">
+        <pose relative_to='riser'>0.2 -0.125 0 0 0 0.52359</pose>
+        <inertial>
+          <inertia>
+              <ixx>0.01</ixx>
+              <ixy>0</ixy>
+              <ixz>0</ixz>
+              <iyy>0.01</iyy>
+              <iyz>0</iyz>
+              <izz>0.01</izz>
+          </inertia>
+            <mass>0.1</mass>
+        </inertial>
+        <collision name="collisiontop">
+        <pose>0 0 0.0275 0 0 0 </pose>
+        <geometry>
+            <cylinder>
+                <radius>0.1</radius>
+                <length>0.045</length>
+            </cylinder>
+        </geometry>
+        </collision>
+        <collision name="collisionmiddle">
+        <geometry>
+            <cylinder>
+                <radius>0.09</radius>
+                <length>0.01</length>
+            </cylinder>
+        </geometry>
+        </collision>
+        <collision name="collisionbottom">
+        <pose>0 0 -0.0275 0 0 0 </pose>
+        <geometry>
+            <cylinder>
+                <radius>0.1</radius>
+                <length>0.045</length>
+            </cylinder>
+        </geometry>
+        </collision>
+        <visual name="visualtop">
+        <pose>0 0 0.0275 0 0 0 </pose>
+        <geometry>
+            <cylinder>
+                <radius>0.1</radius>
+                <length>0.045</length>
+            </cylinder>
+        </geometry>
+        </visual>
+        <visual name="visualmiddle">
+        <geometry>
+            <cylinder>
+                <radius>0.09</radius>
+                <length>0.01</length>
+            </cylinder>
+        </geometry>
+        </visual>
+        <visual name="visualbottom">
+        <pose>0 0 -0.0275 0 0 0 </pose>
+        <geometry>
+            <cylinder>
+                <radius>0.1</radius>
+                <length>0.045</length>
+            </cylinder>
+        </geometry>
+        </visual>
+    </link>
+    <link name="right_stopper">
+        <pose relative_to='right_finger_link'>0.10625 0 0 0 0 0</pose>
+        <inertial>
+          <inertia>
+              <ixx>0.01</ixx>
+              <ixy>0</ixy>
+              <ixz>0</ixz>
+              <iyy>0.01</iyy>
+              <iyz>0</iyz>
+              <izz>0.01</izz>
+          </inertia>
+          <mass>0.1</mass>
+        </inertial>
+        <collision name="collision">
+        <geometry>
+            <box>
+                <size>0.0125 0.05 0.1</size>
+            </box>
+        </geometry>
+        </collision>
+        <visual name="visual">
+        <geometry>
+            <box>
+                <size>0.0125 0.05 0.1</size>
+            </box>
+        </geometry>
+        </visual>
+    </link>
+    <joint name="right_stopper" type="fixed">
+        <child>right_stopper</child>
+        <parent>right_finger_link</parent>
+    </joint>
+    <link name="right_finger">
+        <pose relative_to='right_finger_link'>0.08 -0.25 0 0 0 0</pose>
+        <inertial>
+          <inertia>
+              <ixx>0.01</ixx>
+              <ixy>0</ixy>
+              <ixz>0</ixz>
+              <iyy>0.01</iyy>
+              <iyz>0</iyz>
+              <izz>0.01</izz>
+          </inertia>
+            <mass>0.1</mass>
+        </inertial>
+        <collision name="collisionleft">
+        <pose>0.0375 0 0 1.57 0 0</pose>
+        <geometry>
+            <box>
+                <size>0.025 0.1 0.3</size>
+            </box>
+        </geometry>
+        <surface>
+            <friction>
+            <ode>
+                <mu>1</mu>   <!-- High friction to help with gripping -->
+                <mu2>1</mu2> <!-- Same friction in both directions -->
+            </ode>
+            </friction>
+        </surface>
+        </collision>
+        <collision name="collisionright">
+        <pose>-0.0175 0 0 1.57 0 0</pose>
+        <geometry>
+            <box>
+                <size>0.065 0.1 0.3</size>
+            </box>
+        </geometry>
+        </collision>
+        <collision name="collisiontop">
+        <pose>0.02 0 0.0275 1.57 0 0</pose>
+        <geometry>
+            <box>
+                <size>0.01 0.045 0.3</size>
+            </box>
+        </geometry>
+        </collision>
+        <collision name="collisionbottom">
+        <pose>0.02 0 -0.0275 1.57 0 0</pose>
+        <geometry>
+            <box>
+                <size>0.01 0.045 0.3</size>
+            </box>
+        </geometry>
+        </collision>
+        <visual name="visual">
+        <pose>0 0 0 1.57 0 0</pose>
+        <geometry>
+            <mesh>
+              <scale>1 1 1</scale>
+              <uri>model://gripper_v2/meshes/gripper_finger2.stl</uri>
+            </mesh>
+        </geometry>
+        <material>
+            <script>Gazebo/Green</script>
+        </material>
+        </visual>
+    </link>
+    <link name="right_finger_tip_link">
+        <pose relative_to='right_finger'>-0.03 -0.21 0 0 0 0.645772</pose>
+        <inertial>
+          <inertia>
+              <ixx>0.01</ixx>
+              <ixy>0</ixy>
+              <ixz>0</ixz>
+              <iyy>0.01</iyy>
+              <iyz>0</iyz>
+              <izz>0.01</izz>
+          </inertia>
+            <mass>0.1</mass>
+        </inertial>
+        <collision name="collisiontop">
+        <pose>0 0 0.0275 0 0 0 </pose>
+        <geometry>
+            <cylinder>
+                <radius>0.06</radius>
+                <length>0.045</length>
+            </cylinder>
+        </geometry>
+        </collision>
+        <collision name="collisionmiddle">
+        <geometry>
+            <cylinder>
+                <radius>0.05</radius>
+                <length>0.01</length>
+            </cylinder>
+        </geometry>
+        </collision>
+        <collision name="collisionbottom">
+        <pose>0 0 -0.0275 0 0 0 </pose>
+        <geometry>
+            <cylinder>
+                <radius>0.06</radius>
+                <length>0.045</length>
+            </cylinder>
+        </geometry>
+        </collision>
+        <visual name="visualtop">
+        <pose>0 0 0.0275 0 0 0 </pose>
+        <geometry>
+            <cylinder>
+                <radius>0.06</radius>
+                <length>0.045</length>
+            </cylinder>
+        </geometry>
+        </visual>
+        <visual name="visualmiddle">
+        <geometry>
+            <cylinder>
+                <radius>0.05</radius>
+                <length>0.01</length>
+            </cylinder>
+        </geometry>
+        </visual>
+        <visual name="visualbottom">
+        <pose>0 0 -0.0275 0 0 0 </pose>
+        <geometry>
+            <cylinder>
+                <radius>0.06</radius>
+                <length>0.045</length>
+            </cylinder>
+        </geometry>
+        </visual>
+    </link>
+    <link name="right_finger_tip">
+        <pose relative_to='right_finger_tip_link'>0.03 -0.16 0 0 0 0</pose>
+        <inertial>
+          <inertia>
+              <ixx>0.01</ixx>
+              <ixy>0</ixy>
+              <ixz>0</ixz>
+              <iyy>0.01</iyy>
+              <iyz>0</iyz>
+              <izz>0.01</izz>
+          </inertia>
+            <mass>0.1</mass>
+        </inertial>
+        <collision name="collision">
+          <geometry>
+              <box>
+                  <size>0.1 0.2 0.1</size>
+              </box>
+          </geometry>
+          <surface>
+            <friction>
+            <ode>
+                <mu>1</mu>   <!-- High friction to help with gripping -->
+                <mu2>1</mu2> <!-- Same friction in both directions -->
+            </ode>
+            </friction>
+        </surface>
+        </collision>
+        <visual name="visual">
+        <geometry>
+          <box>
+                <size>0.1 0.2 0.1</size>
+            </box>
+        </geometry>
+        <material>
+            <script>Gazebo/Green</script>
+        </material>
+        </visual>
+    </link>
+    <static>false</static>
+
+    <!-- JOINTS -->
+    <!-- turning at the child -->
+    <joint name="base_riser" type="fixed">
+        <child>riser</child>
+        <parent>base</parent>
+    </joint>
+    <joint name="riser_left_finger_link" type="revolute">
+        <child>left_finger_link</child>
+        <parent>riser</parent>
+        <axis>
+        <limit>
+            <lower>-0.75</lower>
+            <upper>0.3</upper>
+        </limit>
+        <xyz>0 0 1</xyz>
+        <dynamics>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0.05</spring_stiffness> <!-- 0.5 0.1 -->
+          <damping>0.1</damping>
+        </dynamics>
+        </axis>
+    </joint>
+    <joint name="fix_left_finger_link" type="fixed">
+        <child>left_finger</child>
+        <parent>left_finger_link</parent>
+    </joint>
+    <joint name="left_finger_tip_link" type="revolute">
+        <child>left_finger_tip_link</child>
+        <parent>left_finger</parent>
+        <axis>
+        <limit>
+            <lower>-0.55</lower>
+            <upper>0.3</upper>
+        </limit>
+        <xyz>0 0 1</xyz>
+        <dynamics>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0.05</spring_stiffness> <!-- 0.5 0.1  stiffness enough to keep the gripper steady-->
+          <damping>0.1</damping>
+        </dynamics>
+        </axis>
+    </joint>
+    <joint name="fix_left_finger_tip_link" type="fixed">
+        <child>left_finger_tip</child>
+        <parent>left_finger_tip_link</parent>
+    </joint>
+    
+    <joint name="riser_right_finger_link" type="revolute">
+        <child>right_finger_link</child>
+        <parent>riser</parent>
+        <axis>
+        <limit>
+            <lower>-0.3</lower>
+            <upper>0.75</upper>
+        </limit>
+        <xyz>0 0 1</xyz>
+        <dynamics>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0.05</spring_stiffness> <!-- 0.5 0.1 -->
+          <damping>0.1</damping>
+        </dynamics>
+        </axis>
+    </joint>
+    <joint name="fix_right_finger_link" type="fixed">
+        <child>right_finger</child>
+        <parent>right_finger_link</parent>
+    </joint>
+    <joint name="right_finger_tip_link" type="revolute">
+        <child>right_finger_tip_link</child>
+        <parent>right_finger</parent>
+        <axis>
+        <limit>
+            <lower>-0.3</lower>
+            <upper>0.55</upper>
+        </limit>
+        <xyz>0 0 1</xyz>
+        <dynamics>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0.05</spring_stiffness> <!-- 0.5 0.1 -->
+          <damping>0.1</damping>
+        </dynamics>
+        </axis>
+    </joint>
+    <joint name="fix_right_finger_tip_link" type="fixed">
+        <child>right_finger_tip</child>
+        <parent>right_finger_tip_link</parent>
+    </joint>
+    </model>
+</sdf>

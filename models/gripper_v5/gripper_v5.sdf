@@ -1,0 +1,131 @@
+<?xml version="1.0"?>
+<sdf version="1.6">
+    <model name="gripper_v5">
+        <include>
+            <uri>model://gripper_v2</uri>
+            <pose>0 0 0.0 0 0 0</pose>
+        </include>
+
+        <!-- LEFT SIDE -->
+        <!-- cable joints -->
+        <include>
+            <uri>model://cable_model3</uri> <!-- shorter -->
+            <name>left_cable_model3</name>
+            <pose>0 0.01 0 0 0 1.5708</pose>
+        </include>
+
+        <include>
+            <uri>model://cable_model4</uri> <!-- longer -->
+            <name>left_cable_model4</name>
+            <pose>-0.005 0.12 0 0 0 1.0472</pose>
+        </include>
+
+        <joint name='ball_joint_left' type='ball'>
+            <parent>left_cable_model4::segment_1_sphere</parent>
+            <child>left_cable_model3::end_sphere</child>
+            <pose>0 0 0 0 -0 0</pose>
+        </joint>
+        <!-- pulling mechanism -->
+        <joint name='palm_JOINT_1' type='prismatic'>
+            <parent>gripper_v2::palm</parent>
+            <child>left_cable_model3::segment_1_cylinder</child>
+            <pose>0 0 0 0 -0 0</pose>
+            <axis>
+                <xyz>0 -0.01 1</xyz>
+                <limit>
+                <lower>0</lower>
+                <upper>10</upper>
+                <effort>-1</effort>
+                <velocity>-1</velocity>
+                </limit>
+                <dynamics>
+                <spring_reference>0</spring_reference>
+                <spring_stiffness>0</spring_stiffness>
+                <damping>0</damping>
+                </dynamics>
+            </axis>
+            <physics>
+                <ode>
+                <limit>
+                    <cfm>0</cfm>
+                    <erp>0.2</erp>
+                </limit>
+                <suspension>
+                    <cfm>0</cfm>
+                    <erp>0.2</erp>
+                </suspension>
+                </ode>
+            </physics>
+        </joint>
+        <!-- end joints -->
+        <joint name='revolute_joint_left' type='revolute'>
+            <parent>left_cable_model4::end_sphere</parent>
+            <child>gripper_v2::left_finger</child>
+            <pose>0 0 0 0 -0 0</pose>
+            <axis>
+                <xyz>0 0 1</xyz>
+            </axis>
+        </joint>
+
+        <!-- RIGHT SIDE -->
+        <!-- cable joints -->
+        <include>
+            <uri>model://cable_model3</uri> <!-- shorter -->
+            <name>right_cable_model3</name>
+            <pose>0 -0.01 0 0 0 -1.5708</pose>
+        </include>
+
+        <include>
+            <uri>model://cable_model4</uri> <!-- longer -->
+            <name>right_cable_model4</name>
+            <pose>0.005 -0.12 0 0 0 -1.0472</pose>
+        </include>
+
+        <joint name='ball_joint_right' type='ball'>
+            <parent>right_cable_model4::segment_1_sphere</parent>
+            <child>right_cable_model3::end_sphere</child>
+            <pose>0 0 0 0 -0 0</pose>
+        </joint>
+        <!-- pulling mechanism -->
+        <joint name='palm_JOINT_2' type='prismatic'>
+            <parent>gripper_v2::palm</parent>
+            <child>right_cable_model3::segment_1_cylinder</child>
+            <pose>0 0 0 0 -0 0</pose>
+            <axis>
+                <xyz>0 -0.01 1</xyz>
+                <limit>
+                <lower>0</lower>
+                <upper>10</upper>
+                <effort>-1</effort>
+                <velocity>-1</velocity>
+                </limit>
+                <dynamics>
+                <spring_reference>0</spring_reference>
+                <spring_stiffness>0</spring_stiffness>
+                <damping>0</damping>
+                </dynamics>
+            </axis>
+            <physics>
+                <ode>
+                <limit>
+                    <cfm>0</cfm>
+                    <erp>0.2</erp>
+                </limit>
+                <suspension>
+                    <cfm>0</cfm>
+                    <erp>0.2</erp>
+                </suspension>
+                </ode>
+            </physics>
+        </joint>
+        <!-- end joints -->
+        <joint name='revolute_joint_right' type='revolute'>
+            <parent>right_cable_model4::end_sphere</parent>
+            <child>gripper_v2::right_finger</child>
+            <pose>0 0 0 0 -0 0</pose>
+            <axis>
+                <xyz>0 0 1</xyz>
+            </axis>
+        </joint>
+    </model>
+</sdf>

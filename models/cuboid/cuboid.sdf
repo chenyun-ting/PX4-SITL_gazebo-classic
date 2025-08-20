@@ -1,0 +1,175 @@
+<?xml version='1.0'?>
+<sdf version='1.7'>
+  <model name="cuboid">
+  <static>false</static>   <!-- Dynamic -->
+  <!-- <plugin name="apply_constant_force_plugin" filename="/home/yunting/programs/tutorial_ws/devel/lib/libapply_constant_force_plugin.so">
+    <linkName>body</linkName>
+    </plugin>
+  <joint name='ground_joint' type='fixed'>
+        <parent>world</parent>
+        <child>body</child>
+        <sensor name="force_torquecuboid" type="force_torque">
+            <update_rate>30</update_rate>
+            <force_torque>
+                <frame>child</frame>
+                <measure_direction>child_to_parent</measure_direction>
+            </force_torque>
+        </sensor>
+    </joint>
+  <link name="body">
+  <pose>0 0 0.25 0 0 0</pose>
+    <inertial>
+          <pose>0 0 0 0 0 0</pose>
+          <inertia>
+              <ixx>0.01</ixx>
+              <ixy>0</ixy>
+              <ixz>0</ixz>
+              <iyy>0.01</iyy>
+              <iyz>0</iyz>
+              <izz>0.01</izz>
+          </inertia>
+          <mass>1.1</mass>
+      </inertial>
+    <collision name="collision">
+      <geometry>
+        <box>
+            <size>0.7 0.3 0.5</size>
+        </box>
+      </geometry>
+      <surface>
+        <friction>
+          <ode>
+            <mu>1</mu>   
+            <mu2>1</mu2>
+          </ode>
+        </friction>
+      </surface>
+    </collision>
+    <visual name="visual">
+      <geometry>
+        <box>
+            <size>0.7 0.3 0.5</size>
+        </box>
+      </geometry>
+    </visual>
+  </link> -->
+
+  <link name="x_axis_link">
+  <pose>0 0 0.005 0 0 0</pose>
+    <inertial>
+          <pose>0 0 0 0 0 0</pose>
+          <inertia>
+              <ixx>0.01</ixx>
+              <ixy>0</ixy>
+              <ixz>0</ixz>
+              <iyy>0.01</iyy>
+              <iyz>0</iyz>
+              <izz>0.01</izz>
+          </inertia>
+          <mass>1.1</mass>
+      </inertial>
+    <collision name="collision">
+      <geometry>
+        <box>
+            <size>1 1 0.01</size>
+        </box>
+      </geometry>
+      <surface>
+        <friction>
+          <ode>
+            <mu>0.001</mu>   
+            <mu2>0.001</mu2>
+          </ode>
+        </friction>
+      </surface>
+    </collision>
+    <visual name="visual">
+      <geometry>
+        <box>
+            <size>1 1 0.01</size>
+        </box>
+      </geometry>
+      <material>
+          <script>
+            <name>Gazebo/Gray</name>
+            <uri>file://media/materials/scripts/gazebo.material</uri>
+          </script>
+        </material>
+    </visual>
+  </link>
+  <link name="y_axis_link">
+  <pose>0 0 0.015 0 0 0</pose>
+    <inertial>
+          <pose>0 0 0 0 0 0</pose>
+          <inertia>
+              <ixx>0.01</ixx>
+              <ixy>0</ixy>
+              <ixz>0</ixz>
+              <iyy>0.01</iyy>
+              <iyz>0</iyz>
+              <izz>0.01</izz>
+          </inertia>
+          <mass>1.1</mass>
+      </inertial>
+    <collision name="collision">
+      <geometry>
+        <box>
+            <size>1 1 0.01</size>
+        </box>
+      </geometry>
+      <surface>
+        <friction>
+          <ode>
+            <mu>0.001</mu>   
+            <mu2>0.001</mu2>
+          </ode>
+        </friction>
+      </surface>
+    </collision>
+    <visual name="visual">
+      <geometry>
+        <box>
+            <size>1 1 0.01</size>
+        </box>
+      </geometry>
+    </visual>
+  </link>
+  <joint name='x_axis_rail' type='prismatic'>
+      <parent>world</parent>
+      <child>x_axis_link</child>
+      <pose>0 0 0 0 -0 0</pose>
+      <axis>
+          <xyz>1 0 0</xyz>
+          <limit>
+          <lower>-2</lower>
+          <upper>2</upper> 
+          <velocity>1</velocity>
+          </limit>
+          <dynamics>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>1</spring_stiffness>
+          <damping>1</damping>
+          </dynamics>
+      </axis>
+  </joint>
+  <joint name='y_axis_rail' type='prismatic'>
+      <parent>x_axis_link</parent>
+      <child>y_axis_link</child>
+      <pose>0 0 0 0 -0 0</pose>
+      <axis>
+          <xyz>0 1 0</xyz>
+          <limit>
+          <lower>-2</lower>
+          <upper>2</upper> 
+          <velocity>1</velocity>
+          </limit>
+          <dynamics>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>1</spring_stiffness>
+          <damping>1</damping>
+          </dynamics>
+      </axis>
+  </joint>
+
+  </model>
+</sdf>
